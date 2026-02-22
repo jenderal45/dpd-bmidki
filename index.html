@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DPD DKI Bintang Muda Indonesia</title>
+    <title>DPD DKI Bintang Muda Indonesia - Portal Resmi</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Poppins', sans-serif;
@@ -36,6 +36,23 @@
         .nav-blur {
             backdrop-filter: blur(12px);
             background: rgba(255, 255, 255, 0.95);
+        }
+
+        .news-card {
+            transition: all 0.3s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .category-badge {
+            transition: all 0.2s ease;
+        }
+        
+        .category-badge:hover {
+            transform: scale(1.05);
         }
 
         .gold-shimmer {
@@ -87,6 +104,25 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #f59e0b;
         }
+
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .search-focus:focus {
+            width: 100%;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800 overflow-x-hidden">
@@ -111,8 +147,8 @@
                     <a href="#beranda" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Beranda</a>
                     <a href="#tentang" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Tentang</a>
                     <a href="#program" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Program</a>
+                    <a href="#berita" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Berita</a>
                     <a href="#struktur" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Struktur</a>
-                    <a href="#galeri" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Galeri</a>
                     <button onclick="scrollToKontak()" class="bg-blue-600 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-blue-700 transition-all transform hover:scale-105 shadow-lg hover:shadow-blue-500/30">
                         Hubungi Kami
                     </button>
@@ -133,8 +169,8 @@
                 <a href="#beranda" onclick="toggleMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50">Beranda</a>
                 <a href="#tentang" onclick="toggleMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50">Tentang</a>
                 <a href="#program" onclick="toggleMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50">Program</a>
+                <a href="#berita" onclick="toggleMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50">Berita</a>
                 <a href="#struktur" onclick="toggleMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50">Struktur</a>
-                <a href="#galeri" onclick="toggleMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50">Galeri</a>
                 <a href="#kontak" onclick="toggleMenu()" class="block px-3 py-3 mt-4 text-center rounded-md text-base font-medium bg-blue-600 text-white hover:bg-blue-700">Hubungi Kami</a>
             </div>
         </div>
@@ -341,8 +377,273 @@
         </div>
     </section>
 
+    <!-- News Portal Section -->
+    <section id="berita" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+                <div>
+                    <div class="inline-block px-4 py-1 bg-red-100 text-red-700 rounded-full text-sm font-semibold mb-4">
+                        <i class="fas fa-newspaper mr-2"></i>Portal Berita
+                    </div>
+                    <h2 class="text-4xl font-bold text-gray-900 mb-2">Berita & <span class="gradient-text">Informasi</span></h2>
+                    <p class="text-gray-600">Update terkini seputar aktivitas dan capaian Bintang Muda Indonesia</p>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="w-full md:w-auto min-w-[300px]">
+                    <div class="relative">
+                        <input type="text" id="searchInput" placeholder="Cari berita..." 
+                               class="w-full pl-12 pr-4 py-3 rounded-full border border-gray-300 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all"
+                               onkeyup="filterNews()">
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="flex flex-wrap gap-3 mb-10" id="categoryFilters">
+                <button onclick="filterCategory('all')" class="category-badge px-6 py-2 rounded-full bg-blue-600 text-white font-medium shadow-md" data-category="all">
+                    Semua
+                </button>
+                <button onclick="filterCategory('kegiatan')" class="category-badge px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium hover:bg-gray-300" data-category="kegiatan">
+                    <i class="fas fa-calendar-day mr-2"></i>Kegiatan
+                </button>
+                <button onclick="filterCategory('prestasi')" class="category-badge px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium hover:bg-gray-300" data-category="prestasi">
+                    <i class="fas fa-trophy mr-2"></i>Prestasi
+                </button>
+                <button onclick="filterCategory('program')" class="category-badge px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium hover:bg-gray-300" data-category="program">
+                    <i class="fas fa-bullhorn mr-2"></i>Program
+                </button>
+                <button onclick="filterCategory('kolaborasi')" class="category-badge px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium hover:bg-gray-300" data-category="kolaborasi">
+                    <i class="fas fa-handshake mr-2"></i>Kolaborasi
+                </button>
+            </div>
+
+            <!-- Featured News (Large Card) -->
+            <div class="mb-12" id="featuredNews">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-2xl news-card cursor-pointer group" onclick="openArticle(0)">
+                    <div class="grid md:grid-cols-2">
+                        <div class="relative h-64 md:h-auto overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                                 alt="Featured News" 
+                                 class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-red-600 text-white px-4 py-1 rounded-full text-sm font-bold shadow-lg">Berita Utama</span>
+                            </div>
+                        </div>
+                        <div class="p-8 md:p-12 flex flex-col justify-center">
+                            <div class="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                                <span class="flex items-center gap-1"><i class="far fa-calendar"></i> 20 Feb 2024</span>
+                                <span class="flex items-center gap-1"><i class="far fa-clock"></i> 5 menit baca</span>
+                                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold">Kegiatan</span>
+                            </div>
+                            <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors">
+                                Rapat Koordinasi Nasional 2024: Menyusun Strategi Pemuda untuk Indonesia Emas 2045
+                            </h3>
+                            <p class="text-gray-600 mb-6 line-clamp-3">
+                                DPD DKI Bintang Muda Indonesia sukses menyelenggarakan Rakornas dengan peserta dari 34 provinsi. Acara ini menghasilkan 10 program strategis untuk memperkuat peran pemuda dalam pembangunan nasional...
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="w-10 h-10 rounded-full object-cover" alt="Author">
+                                    <div>
+                                        <p class="font-semibold text-sm text-gray-900">Admin Bintang Muda</p>
+                                        <p class="text-xs text-gray-500">Editor</p>
+                                    </div>
+                                </div>
+                                <button class="text-blue-600 font-semibold hover:text-blue-800 flex items-center gap-2 group/btn">
+                                    Baca Selengkapnya <i class="fas fa-arrow-right transform group-hover/btn:translate-x-2 transition-transform"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- News Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12" id="newsGrid">
+                <!-- News Item 1 -->
+                <article class="bg-white rounded-2xl overflow-hidden shadow-lg news-card cursor-pointer flex flex-col h-full" onclick="openArticle(1)" data-category="prestasi">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="News 1" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-yellow-500 text-white px-3 py-1 rounded-full text-xs font-bold">Prestasi</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+                            <span><i class="far fa-calendar mr-1"></i>18 Feb 2024</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-3 line-clamp-2 hover:text-blue-600 transition-colors">
+                            Tim Bintang Muda Raih Juara 1 Kompetisi Inovasi Sosial Tingkat Nasional
+                        </h4>
+                        <p class="text-gray-600 text-sm line-clamp-3 mb-4 flex-1">
+                            Program "Digital Desa" karya anggota Bintang Muda berhasil menyisihkan 500 tim dari seluruh Indonesia dalam ajang bergengsi ini...
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <span class="text-xs text-gray-500"><i class="far fa-eye mr-1"></i> 1.2k views</span>
+                            <span class="text-blue-600 text-sm font-semibold">Selengkapnya →</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- News Item 2 -->
+                <article class="bg-white rounded-2xl overflow-hidden shadow-lg news-card cursor-pointer flex flex-col h-full" onclick="openArticle(2)" data-category="kolaborasi">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="News 2" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold">Kolaborasi</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+                            <span><i class="far fa-calendar mr-1"></i>15 Feb 2024</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-3 line-clamp-2 hover:text-blue-600 transition-colors">
+                            MoU dengan PT Teknologi Nusantara untuk Pengembangan Skill Digital Pemuda
+                        </h4>
+                        <p class="text-gray-600 text-sm line-clamp-3 mb-4 flex-1">
+                            Kerjasama ini akan membuka akses pelatihan gratis untuk 1000 pemuda Jakarta dalam bidang programming dan digital marketing...
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <span class="text-xs text-gray-500"><i class="far fa-eye mr-1"></i> 890 views</span>
+                            <span class="text-blue-600 text-sm font-semibold">Selengkapnya →</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- News Item 3 -->
+                <article class="bg-white rounded-2xl overflow-hidden shadow-lg news-card cursor-pointer flex flex-col h-full" onclick="openArticle(3)" data-category="program">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="News 3" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-bold">Program</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+                            <span><i class="far fa-calendar mr-1"></i>12 Feb 2024</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-3 line-clamp-2 hover:text-blue-600 transition-colors">
+                            Dibuka Pendaftaran Leadership Batch 15: Kuota Terbatas untuk 50 Pemuda Terpilih
+                        </h4>
+                        <p class="text-gray-600 text-sm line-clamp-3 mb-4 flex-1">
+                            Program 3 bulan intensif ini akan dilengkapi dengan mentoring eksklusif dari para CEO unicorn Indonesia. Daftar sebelum 1 Maret 2024...
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <span class="text-xs text-gray-500"><i class="far fa-eye mr-1"></i> 2.1k views</span>
+                            <span class="text-blue-600 text-sm font-semibold">Selengkapnya →</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- News Item 4 -->
+                <article class="bg-white rounded-2xl overflow-hidden shadow-lg news-card cursor-pointer flex flex-col h-full" onclick="openArticle(4)" data-category="kegiatan">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="News 4" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-bold">Kegiatan</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+                            <span><i class="far fa-calendar mr-1"></i>10 Feb 2024</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-3 line-clamp-2 hover:text-blue-600 transition-colors">
+                            Bakti Sosial di Panti Asuhan: Mengajar dan Berbagi Kebahagiaan Bersama Anak-anak
+                        </h4>
+                        <p class="text-gray-600 text-sm line-clamp-3 mb-4 flex-1">
+                            100 anggota Bintang Muda menyambangi 5 panti asuhan di Jakarta dalam rangkaian program "Senyum untuk Negeri" bulan ini...
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <span class="text-xs text-gray-500"><i class="far fa-eye mr-1"></i> 750 views</span>
+                            <span class="text-blue-600 text-sm font-semibold">Selengkapnya →</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- News Item 5 -->
+                <article class="bg-white rounded-2xl overflow-hidden shadow-lg news-card cursor-pointer flex flex-col h-full" onclick="openArticle(5)" data-category="prestasi">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="News 5" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-yellow-500 text-white px-3 py-1 rounded-full text-xs font-bold">Prestasi</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+                            <span><i class="far fa-calendar mr-1"></i>8 Feb 2024</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-3 line-clamp-2 hover:text-blue-600 transition-colors">
+                            Anggota Kita Terpilih sebagai Delegasi Pemuda Indonesia di Forum ASEAN 2024
+                        </h4>
+                        <p class="text-gray-600 text-sm line-clamp-3 mb-4 flex-1">
+                            Sarah Amalia akan mewakili suara pemuda Indonesia dalam pembahasan isu ketenagakerjaan di forum regional Bangkok mendatang...
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <span class="text-xs text-gray-500"><i class="far fa-eye mr-1"></i> 1.5k views</span>
+                            <span class="text-blue-600 text-sm font-semibold">Selengkapnya →</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- News Item 6 -->
+                <article class="bg-white rounded-2xl overflow-hidden shadow-lg news-card cursor-pointer flex flex-col h-full" onclick="openArticle(6)" data-category="program">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="News 6" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-bold">Program</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+                            <span><i class="far fa-calendar mr-1"></i>5 Feb 2024</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-3 line-clamp-2 hover:text-blue-600 transition-colors">
+                            Launching App Bintang Muda: Platform Digital untuk Konektivitas Anggota
+                        </h4>
+                        <p class="text-gray-600 text-sm line-clamp-3 mb-4 flex-1">
+                            Aplikasi mobile resmi diluncurkan dengan fitur event management, e-learning, dan networking untuk 5000 anggota aktif...
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <span class="text-xs text-gray-500"><i class="far fa-eye mr-1"></i> 3.2k views</span>
+                            <span class="text-blue-600 text-sm font-semibold">Selengkapnya →</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-center items-center gap-2">
+                <button class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-blue-50 hover:border-blue-500 hover:text-blue-600 transition-all disabled:opacity-50" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-semibold">1</button>
+                <button class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-blue-50 hover:border-blue-500 hover:text-blue-600 transition-all">2</button>
+                <button class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-blue-50 hover:border-blue-500 hover:text-blue-600 transition-all">3</button>
+                <span class="text-gray-400">...</span>
+                <button class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-blue-50 hover:border-blue-500 hover:text-blue-600 transition-all">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
     <!-- Structure Section -->
-    <section id="struktur" class="py-20 bg-white">
+    <section id="struktur" class="py-20 bg-gray-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
                 <h2 class="text-4xl font-bold text-gray-900 mb-4">Struktur <span class="gradient-text">Organisasi</span></h2>
@@ -582,7 +883,7 @@
                         <li><a href="#beranda" class="hover:text-yellow-400 transition-colors">Beranda</a></li>
                         <li><a href="#tentang" class="hover:text-yellow-400 transition-colors">Tentang Kami</a></li>
                         <li><a href="#program" class="hover:text-yellow-400 transition-colors">Program</a></li>
-                        <li><a href="#" class="hover:text-yellow-400 transition-colors">Berita</a></li>
+                        <li><a href="#berita" class="hover:text-yellow-400 transition-colors">Berita</a></li>
                         <li><a href="#kontak" class="hover:text-yellow-400 transition-colors">Kontak</a></li>
                     </ul>
                 </div>
@@ -606,6 +907,30 @@
 
     <!-- Modals -->
     
+    <!-- Article Modal -->
+    <div id="articleModal" class="fixed inset-0 z-[60] hidden overflow-y-auto">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeArticle()"></div>
+        <div class="relative min-h-screen md:min-h-0 md:absolute md:top-10 md:left-1/2 md:transform md:-translate-x-1/2 md:w-full md:max-w-4xl bg-white md:rounded-2xl shadow-2xl my-0 md:my-8">
+            <div class="sticky top-0 bg-white border-b border-gray-200 p-4 flex justify-between items-center z-10 md:rounded-t-2xl">
+                <div class="flex items-center gap-3">
+                    <button onclick="shareArticle()" class="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-600 transition-colors" title="Bagikan">
+                        <i class="fas fa-share-alt"></i>
+                    </button>
+                    <button onclick="printArticle()" class="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-600 transition-colors" title="Cetak">
+                        <i class="fas fa-print"></i>
+                    </button>
+                </div>
+                <button onclick="closeArticle()" class="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-600 transition-colors">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div id="articleContent" class="p-6 md:p-10">
+                <!-- Content will be injected by JavaScript -->
+            </div>
+        </div>
+    </div>
+
     <!-- Join Modal -->
     <div id="joinModal" class="fixed inset-0 z-[60] hidden">
         <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeJoinModal()"></div>
@@ -657,6 +982,337 @@
     </div>
 
     <script>
+        // Article Data
+        const articles = [
+            {
+                id: 0,
+                title: "Rapat Koordinasi Nasional 2024: Menyusun Strategi Pemuda untuk Indonesia Emas 2045",
+                category: "kegiatan",
+                date: "20 Feb 2024",
+                author: "Admin Bintang Muda",
+                authorImage: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80",
+                image: "https://images.unsplash.com/photo-1544531586-fde5298cdd40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                readTime: "5 menit",
+                views: "2.5k",
+                content: `
+                    <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="w-full h-64 md:h-96 object-cover rounded-2xl mb-8" alt="Rakornas">
+                    
+                    <div class="flex items-center gap-4 mb-6 text-sm text-gray-500">
+                        <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-semibold">Kegiatan</span>
+                        <span><i class="far fa-calendar mr-1"></i> 20 Februari 2024</span>
+                        <span><i class="far fa-clock mr-1"></i> 5 menit baca</span>
+                    </div>
+
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Rapat Koordinasi Nasional 2024: Menyusun Strategi Pemuda untuk Indonesia Emas 2045</h1>
+
+                    <div class="prose max-w-none text-gray-700 leading-relaxed space-y-4">
+                        <p class="text-lg font-medium text-gray-900">Jakarta - DPD DKI Bintang Muda Indonesia sukses menyelenggarakan Rapat Koordinasi Nasional (Rakornas) 2024 dengan mengusung tema "Sinergi Pemuda untuk Indonesia Maju". Acara yang berlangsung selama tiga hari di Hotel Grand Sahid Jaya, Jakarta ini dihadiri oleh perwakilan dari 34 provinsi di Indonesia.</p>
+                        
+                        <p>Dalam sambutannya, Ketua Umum Bintang Muda Indonesia, Ahmad Fauzi, menegaskan pentingnya kolaborasi antar daerah dalam menghadapi tantangan global. "Kita tidak bisa bekerja sendiri-sendiri. Indonesia Emas 2045 bukan sekadar slogan, tapi target nyata yang harus kita raih bersama," ujarnya di hadapan 500 peserta Rakornas.</p>
+
+                        <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">10 Program Strategis 2024</h3>
+                        
+                        <p>Rakornas ini menghasilkan 10 program strategis yang akan dijalankan secara serentak di seluruh Indonesia:</p>
+                        
+                        <ul class="list-disc pl-6 space-y-2 mt-4">
+                            <li>Leadership Academy Batch 15-20 untuk 1000 calon pemimpin</li>
+                            <li>Startup Incubation Program dengan total funding Rp 5 Miliar</li>
+                            <li>Digital Literacy Campaign di 1000 sekolah</li>
+                            <li>Green Youth Movement untuk penghijauan kota</li>
+                            <li>Mental Health Awareness Tour</li>
+                            <li>Creative Economy Festival serentak di 10 kota besar</li>
+                            <li>Youth Diplomacy Exchange dengan 5 negara ASEAN</li>
+                            <li>Community Service Marathon 2024</li>
+                            <li>Political Literacy School untuk pemilih pemula</li>
+                            <li>Bintang Muda App official launch</li>
+                        </ul>
+
+                        <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">Kolaborasi Multipihak</h3>
+
+                        <p>Acara ini juga dihadiri oleh perwakilan Kementerian Pemuda dan Olahraga, Kementerian Desa PDTT, serta beberapa unicorn company yang berkomitmen untuk mendukung program-program Bintang Muda Indonesia.</p>
+
+                        <p>"Kami melihat Bintang Muda sebagai mitra strategis dalam membangun sumber daya manusia Indonesia yang berkualitas," ujar Direktur Jenderal Pemuda Kemenpora dalam kesempatan yang sama.</p>
+
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-6 my-8 rounded-r-lg">
+                            <p class="italic text-blue-900 font-medium">"Generasi muda adalah agen perubahan. Jangan pernah merasa terlalu muda untuk membuat perbedaan. Bintang Muda hadir untuk membuktikan bahwa kita bisa!"</p>
+                            <p class="text-sm text-blue-700 mt-2">— Ahmad Fauzi, Ketua DPD DKI Bintang Muda Indonesia</p>
+                        </div>
+
+                        <p>Dengan berakhirnya Rakornas 2024, Bintang Muda Indonesia memasuki babak baru dengan target lebih ambisius dan jaringan yang lebih luas. Seluruh program hasil rakornas akan mulai diimplementasikan mulai Maret 2024.</p>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-gray-200">
+                        <h4 class="font-bold text-gray-900 mb-4">Bagikan artikel ini:</h4>
+                        <div class="flex gap-3">
+                            <button onclick="shareToSocial('facebook')" class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition-colors">
+                                <i class="fab fa-facebook-f"></i>
+                            </button>
+                            <button onclick="shareToSocial('twitter')" class="w-10 h-10 rounded-full bg-sky-500 text-white flex items-center justify-center hover:bg-sky-600 transition-colors">
+                                <i class="fab fa-twitter"></i>
+                            </button>
+                            <button onclick="shareToSocial('whatsapp')" class="w-10 h-10 rounded-full bg-green-500 text-white flex items-center justify-center hover:bg-green-600 transition-colors">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                            <button onclick="copyLink()" class="w-10 h-10 rounded-full bg-gray-600 text-white flex items-center justify-center hover:bg-gray-700 transition-colors">
+                                <i class="fas fa-link"></i>
+                            </button>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 1,
+                title: "Tim Bintang Muda Raih Juara 1 Kompetisi Inovasi Sosial Tingkat Nasional",
+                category: "prestasi",
+                date: "18 Feb 2024",
+                author: "Tim Redaksi",
+                authorImage: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80",
+                image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                readTime: "4 menit",
+                views: "1.2k",
+                content: `
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="w-full h-64 md:h-96 object-cover rounded-2xl mb-8" alt="Prestasi">
+                    
+                    <div class="flex items-center gap-4 mb-6 text-sm text-gray-500">
+                        <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full font-semibold">Prestasi</span>
+                        <span><i class="far fa-calendar mr-1"></i> 18 Februari 2024</span>
+                    </div>
+
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Tim Bintang Muda Raih Juara 1 Kompetisi Inovasi Sosial Tingkat Nasional</h1>
+
+                    <div class="prose max-w-none text-gray-700 leading-relaxed space-y-4">
+                        <p class="text-lg font-medium text-gray-900">Bandung - Program "Digital Desa" karya tim Bintang Muda DKI Jakarta berhasil menyisihkan 500 tim dari seluruh Indonesia dalam ajang Kompetisi Inovasi Sosial Nasional 2024 yang diselenggarakan di Institut Teknologi Bandung.</p>
+                        
+                        <p>Tim yang beranggotakan Rina Wulandari (Ketua), Budi Hartono, dan Siti Aminah ini mengembangkan platform digital untuk membantu UMKM di desa-desa terpencil memasarkan produk mereka ke pasar nasional bahkan internasional.</p>
+
+                        <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">Inovasi Digital Desa</h3>
+                        
+                        <p>Aplikasi yang mereka kembangkan tidak hanya marketplace biasa, tapi dilengkapi dengan fitur:</p>
+                        
+                        <ul class="list-disc pl-6 space-y-2 mt-4">
+                            <li>Pelatihan digital gratis untuk pelaku UMKM</li>
+                            <li>Sistem logistic terintegrasi dengan ongkir subsidi</li>
+                            <li>Micro-credit scheme untuk modal usaha</li>
+                            <li>Analisis tren pasar berbasis AI</li>
+                        </ul>
+
+                        <p>"Kami terinspirasi dari kesulitan yang dialami nenek saya di kampung saat ingin menjual kerajinan tangan. Dengan teknologi, jarak bukan lagi halangan," ujar Rina dalam presentasi final.</p>
+
+                        <div class="bg-yellow-50 border-l-4 border-yellow-500 p-6 my-8 rounded-r-lg">
+                            <p class="font-bold text-yellow-900">Hadiah dan Dampak</p>
+                            <p class="text-yellow-800 mt-2">Selain trophy dan uang pembinaan Rp 50 juta, tim ini juga mendapatkan kesempatan incubasi di Google Indonesia selama 6 bulan.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                title: "MoU dengan PT Teknologi Nusantara untuk Pengembangan Skill Digital Pemuda",
+                category: "kolaborasi",
+                date: "15 Feb 2024",
+                author: "Humas Bintang Muda",
+                authorImage: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80",
+                image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                readTime: "3 menit",
+                views: "890",
+                content: `
+                    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="w-full h-64 md:h-96 object-cover rounded-2xl mb-8" alt="MoU">
+                    
+                    <div class="flex items-center gap-4 mb-6 text-sm text-gray-500">
+                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full font-semibold">Kolaborasi</span>
+                        <span><i class="far fa-calendar mr-1"></i> 15 Februari 2024</span>
+                    </div>
+
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">MoU dengan PT Teknologi Nusantara untuk Pengembangan Skill Digital Pemuda</h1>
+
+                    <div class="prose max-w-none text-gray-700 leading-relaxed space-y-4">
+                        <p class="text-lg font-medium text-gray-900">Jakarta - Dalam upaya meningkatkan kompetensi digital generasi muda, DPD DKI Bintang Muda Indonesia menandatangani Memorandum of Understanding (MoU) dengan PT Teknologi Nusantara, salah satu perusahaan teknologi terkemuka di tanah air.</p>
+                        
+                        <p>Kerjasama ini akan membuka akses pelatihan gratis untuk 1000 pemuda Jakarta dalam bidang programming, data science, dan digital marketing selama periode 2024-2025.</p>
+
+                        <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">Detail Program</h3>
+                        
+                        <p>Beberapa program unggulan yang akan dijalankan:</p>
+                        
+                        <ul class="list-disc pl-6 space-y-2 mt-4">
+                            <li>Coding Bootcamp intensif 3 bulan dengan sertifikasi international</li>
+                            <li>Digital Marketing Masterclass bersama praktisi industri</li>
+                            <li>Data Science Workshop dengan proyek nyata</li>
+                            <li>Job placement program untuk lulusan terbaik</li>
+                        </ul>
+
+                        <p>"Kami percaya investasi terbaik adalah investasi untuk pemuda. Melalui kerjasama ini, kami berharap bisa mencetak 1000 talenta digital siap kerja," ujar Direktur PT Teknologi Nusantara saat penandatanganan.</p>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                title: "Dibuka Pendaftaran Leadership Batch 15: Kuota Terbatas untuk 50 Pemuda Terpilih",
+                category: "program",
+                date: "12 Feb 2024",
+                author: "Admin Program",
+                authorImage: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80",
+                image: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                readTime: "3 menit",
+                views: "2.1k",
+                content: `
+                    <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="w-full h-64 md:h-96 object-cover rounded-2xl mb-8" alt="Leadership">
+                    
+                    <div class="flex items-center gap-4 mb-6 text-sm text-gray-500">
+                        <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full font-semibold">Program</span>
+                        <span><i class="far fa-calendar mr-1"></i> 12 Februari 2024</span>
+                    </div>
+
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Dibuka Pendaftaran Leadership Batch 15: Kuota Terbatas untuk 50 Pemuda Terpilih</h1>
+
+                    <div class="prose max-w-none text-gray-700 leading-relaxed space-y-4">
+                        <p class="text-lg font-medium text-gray-900">Jakarta - Setelah sukses meluluskan 700 pemimpin muda dari 14 batch sebelumnya, Leadership Academy Bintang Muda kembali membuka pendaftaran untuk Batch 15.</p>
+                        
+                        <p>Program 3 bulan intensif ini akan dilengkapi dengan mentoring eksklusif dari para CEO unicorn Indonesia, politisi muda, dan aktivis sosial ternama.</p>
+
+                        <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">Jadwal Program</h3>
+                        
+                        <ul class="list-disc pl-6 space-y-2 mt-4">
+                            <li>Pendaftaran: 12 Feb - 1 Maret 2024</li>
+                            <li>Seleksi Administrasi: 2-5 Maret 2024</li>
+                            <li>Wawancara: 8-12 Maret 2024</li>
+                            <li>Pengumuman: 15 Maret 2024</li>
+                            <li>Program Berlangsung: April - Juni 2024</li>
+                        </ul>
+
+                        <div class="bg-purple-50 border-l-4 border-purple-500 p-6 my-8 rounded-r-lg">
+                            <p class="font-bold text-purple-900">Persyaratan</p>
+                            <p class="text-purple-800 mt-2">Usia 18-25 tahun, memiliki inisiatif sosial yang sedang/telah dijalankan, dan berkomitmen full-time selama program berlangsung.</p>
+                        </div>
+
+                        <button onclick="openJoinModal()" class="bg-blue-600 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-700 transition-all">
+                            Daftar Sekarang
+                        </button>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                title: "Bakti Sosial di Panti Asuhan: Mengajar dan Berbagi Kebahagiaan Bersama Anak-anak",
+                category: "kegiatan",
+                date: "10 Feb 2024",
+                author: "Tim Aksi Sosial",
+                authorImage: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80",
+                image: "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                readTime: "4 menit",
+                views: "750",
+                content: `
+                    <img src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="w-full h-64 md:h-96 object-cover rounded-2xl mb-8" alt="Bakti Sosial">
+                    
+                    <div class="flex items-center gap-4 mb-6 text-sm text-gray-500">
+                        <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-semibold">Kegiatan</span>
+                        <span><i class="far fa-calendar mr-1"></i> 10 Februari 2024</span>
+                    </div>
+
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Bakti Sosial di Panti Asuhan: Mengajar dan Berbagi Kebahagiaan Bersama Anak-anak</h1>
+
+                    <div class="prose max-w-none text-gray-700 leading-relaxed space-y-4">
+                        <p class="text-lg font-medium text-gray-900">Jakarta - 100 anggota Bintang Muda menyambangi 5 panti asuhan di berbagai wilayah Jakarta dalam rangkaian program "Senyum untuk Negeri" bulan ini. Kegiatan ini bertujuan untuk memberikan edukasi dan hiburan bagi anak-anak kurang beruntung.</p>
+                        
+                        <p>Berbagai aktivitas dilakukan mulai dari mengajar membaca, bermain games edukatif, hingga memberikan bantuan perlengkapan sekolah dan makanan bergizi.</p>
+
+                        <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">Lokasi yang Dikunjungi</h3>
+                        
+                        <ul class="list-disc pl-6 space-y-2 mt-4">
+                            <li>Panti Asuhan Al-Hikmah, Cipayung</li>
+                            <li> Yayasan Kasih Ibu, Tanjung Priok</li>
+                            <li>Rumah Singgah Anak, Palmerah</li>
+                            <li>Panti Yatim Dhuafa, Condet</li>
+                            <li> Yayungan Cinta Anak Bangsa, Kalideres</li>
+                        </ul>
+
+                        <p>"Melihat senyum anak-anak adalah energi bagi kami untuk terus berkarya. Ini bukan sekadar bakti sosial, tapi investasi untuk masa depan bangsa," ujar Koordinator Aksi Sosial, Dian Pratama.</p>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                title: "Anggota Kita Terpilih sebagai Delegasi Pemuda Indonesia di Forum ASEAN 2024",
+                category: "prestasi",
+                date: "8 Feb 2024",
+                author: "Tim Redaksi",
+                authorImage: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80",
+                image: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                readTime: "3 menit",
+                views: "1.5k",
+                content: `
+                    <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="w-full h-64 md:h-96 object-cover rounded-2xl mb-8" alt="ASEAN">
+                    
+                    <div class="flex items-center gap-4 mb-6 text-sm text-gray-500">
+                        <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full font-semibold">Prestasi</span>
+                        <span><i class="far fa-calendar mr-1"></i> 8 Februari 2024</span>
+                    </div>
+
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Anggota Kita Terpilih sebagai Delegasi Pemuda Indonesia di Forum ASEAN 2024</h1>
+
+                    <div class="prose max-w-none text-gray-700 leading-relaxed space-y-4">
+                        <p class="text-lg font-medium text-gray-900">Jakarta - Sarah Amalia, anggota aktif Bintang Muda DKI Jakarta, terpilih sebagai salah satu delegasi pemuda Indonesia dalam ASEAN Youth Forum 2024 yang akan berlangsung di Bangkok, Thailand.</p>
+                        
+                        <p>Sarah akan mewakili suara pemuda Indonesia dalam pembahasan isu ketenagakerjaan dan kewirausahaan di tingkat regional. Dari 500 pendaftar dari seluruh Indonesia, hanya 5 orang yang terpilih.</p>
+
+                        <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">Isu yang Diangkat</h3>
+                        
+                        <p>Sarah akan membawa isu penting tentang:</p>
+                        
+                        <ul class="list-disc pl-6 space-y-2 mt-4">
+                            <li>Digital economy opportunities for youth</li>
+                            <li>Green jobs transition</li>
+                            <li>Cross-border startup collaboration</li>
+                        </ul>
+
+                        <p>"Ini bukan hanya prestasi pribadi, tapi kesempatan untuk membuktikan bahwa organisasi kepemudaan lokal seperti Bintang Muda bisa melahirkan pemuda berdaya saing global," kata Sarah.</p>
+                    </div>
+                `
+            },
+            {
+                id: 6,
+                title: "Launching App Bintang Muda: Platform Digital untuk Konektivitas Anggota",
+                category: "program",
+                date: "5 Feb 2024",
+                author: "Tim IT Bintang Muda",
+                authorImage: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80",
+                image: "https://images.unsplash.com/photo-1531545514256-b1400bc00f31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                readTime: "4 menit",
+                views: "3.2k",
+                content: `
+                    <img src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="w-full h-64 md:h-96 object-cover rounded-2xl mb-8" alt="App Launch">
+                    
+                    <div class="flex items-center gap-4 mb-6 text-sm text-gray-500">
+                        <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full font-semibold">Program</span>
+                        <span><i class="far fa-calendar mr-1"></i> 5 Februari 2024</span>
+                    </div>
+
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Launching App Bintang Muda: Platform Digital untuk Konektivitas Anggota</h1>
+
+                    <div class="prose max-w-none text-gray-700 leading-relaxed space-y-4">
+                        <p class="text-lg font-medium text-gray-900">Jakarta - Setelah 6 bulan pengembangan, Bintang Muda Indonesia resmi meluncurkan aplikasi mobile yang dirancang khusus untuk memfasilitasi komunikasi, pembelajaran, dan networking antar anggota.</p>
+                        
+                        <p>Aplikasi ini tersedia di Google Play Store dan App Store, dan dalam 24 jam pertama sudah diunduh oleh lebih dari 2000 anggota.</p>
+
+                        <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">Fitur Unggulan</h3>
+                        
+                        <ul class="list-disc pl-6 space-y-2 mt-4">
+                            <li><strong>Event Management:</strong> Pendaftaran dan reminder kegiatan</li>
+                            <li><strong>E-Learning:</strong> Akses materi pelatihan kapan saja</li>
+                            <li><strong>Networking:</strong> Cari dan connect dengan anggota lain berdasarkan minat</li>
+                            <li><strong>Achievement Tracker:</strong> Pantau progress dan sertifikat</li>
+                            <li><strong>Community Forum:</strong> Diskusi dan berbagi ide</li>
+                        </ul>
+
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-6 my-8 rounded-r-lg">
+                            <p class="font-bold text-blue-900">Download Sekarang</p>
+                            <p class="text-blue-800 mt-2">Scan QR code di sekretariat atau cari "Bintang Muda Indonesia" di store. Gunakan kode referral anggota untuk akses premium gratis.</p>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
         // Mobile Menu Toggle
         function toggleMenu() {
             const menu = document.getElementById('mobileMenu');
@@ -742,6 +1398,115 @@
             }
         }
 
+        // News Filtering
+        let currentCategory = 'all';
+        let searchQuery = '';
+
+        function filterCategory(category) {
+            currentCategory = category;
+            
+            // Update button styles
+            document.querySelectorAll('#categoryFilters button').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.classList.remove('bg-gray-200', 'text-gray-700');
+                    btn.classList.add('bg-blue-600', 'text-white', 'shadow-md');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white', 'shadow-md');
+                    btn.classList.add('bg-gray-200', 'text-gray-700');
+                }
+            });
+
+            applyFilters();
+        }
+
+        function filterNews() {
+            searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const newsItems = document.querySelectorAll('#newsGrid article');
+            
+            newsItems.forEach(item => {
+                const category = item.dataset.category;
+                const title = item.querySelector('h4').textContent.toLowerCase();
+                const excerpt = item.querySelector('p').textContent.toLowerCase();
+                
+                const matchesCategory = currentCategory === 'all' || category === currentCategory;
+                const matchesSearch = title.includes(searchQuery) || excerpt.includes(searchQuery);
+                
+                if (matchesCategory && matchesSearch) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Article Modal
+        function openArticle(index) {
+            const article = articles[index];
+            const modal = document.getElementById('articleModal');
+            const content = document.getElementById('articleContent');
+            
+            content.innerHTML = article.content;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+            // Update URL without reloading
+            history.pushState({articleId: index}, article.title, `#artikel-${index}`);
+        }
+
+        function closeArticle() {
+            const modal = document.getElementById('articleModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            history.pushState({}, '', window.location.pathname);
+        }
+
+        function shareArticle() {
+            if (navigator.share) {
+                navigator.share({
+                    title: document.querySelector('#articleContent h1').textContent,
+                    url: window.location.href
+                });
+            } else {
+                copyLink();
+            }
+        }
+
+        function printArticle() {
+            window.print();
+        }
+
+        function shareToSocial(platform) {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent(document.querySelector('#articleContent h1').textContent);
+            
+            let shareUrl = '';
+            switch(platform) {
+                case 'facebook':
+                    shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+                    break;
+                case 'twitter':
+                    shareUrl = `https://twitter.com/intent/tweet?url=${url}&text=${text}`;
+                    break;
+                case 'whatsapp':
+                    shareUrl = `https://wa.me/?text=${text}%20${url}`;
+                    break;
+            }
+            
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'width=600,height=400');
+            }
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showToast('Link berhasil disalin!');
+            });
+        }
+
         // Modal Functions
         function openJoinModal() {
             document.getElementById('joinModal').classList.remove('hidden');
@@ -821,12 +1586,22 @@
             document.getElementById('kontak').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Keyboard navigation for lightbox
+        // Keyboard navigation
         document.addEventListener('keydown', (e) => {
             if (!document.getElementById('lightbox').classList.contains('hidden')) {
                 if (e.key === 'Escape') closeLightbox();
                 if (e.key === 'ArrowLeft') changeImage(-1);
                 if (e.key === 'ArrowRight') changeImage(1);
+            }
+            if (!document.getElementById('articleModal').classList.contains('hidden')) {
+                if (e.key === 'Escape') closeArticle();
+            }
+        });
+
+        // Handle browser back button for article modal
+        window.addEventListener('popstate', (e) => {
+            if (!e.state || !e.state.articleId) {
+                closeArticle();
             }
         });
     </script>
